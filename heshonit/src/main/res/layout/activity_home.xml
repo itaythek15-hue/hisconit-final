@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:layoutDirection="rtl" android:fillViewport="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+
+        <TextView android:id="@+id/tvGreeting" style="@style/Hisconit.Title"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="שלום, איתי" />
+        <TextView style="@style/Hisconit.Body"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp" android:text="מה תרצה לעשות היום?" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTransactions" style="@style/Hisconit.Button"
+            android:layout_marginBottom="12dp" android:text="הוצאות והכנסות" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSummary" style="@style/Hisconit.Button"
+            android:layout_marginBottom="12dp" android:text="תרשים סיכום" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnChat" style="@style/Hisconit.Button"
+            android:layout_marginBottom="12dp" android:text="צ'אט ייעוץ" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGoal" style="@style/Hisconit.Button"
+            android:layout_marginBottom="12dp" android:text="הגדרת יעד" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRequirements" style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:layout_marginBottom="24dp" android:text="דרישות הפרויקט" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardCornerRadius="20dp" app:cardElevation="0dp"
+            app:cardBackgroundColor="@color/surface">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="20dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="היעד שלי" android:textColor="@color/text_secondary" />
+                <TextView android:id="@+id/tvGoalTitle"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" android:text="אוזניות · ₪280 מתוך ₪340"
+                    android:textColor="@color/text_primary" android:textSize="18sp"
+                    android:textStyle="bold" />
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressGoal"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:progress="82"
+                    app:trackCornerRadius="8dp" app:trackThickness="10dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLogout" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:text="התנתק" />
+    </LinearLayout>
+</ScrollView>

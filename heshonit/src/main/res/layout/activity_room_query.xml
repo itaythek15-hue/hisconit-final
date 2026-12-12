@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:layoutDirection="rtl" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBack" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="← חזרה" />
+        <TextView style="@style/Hisconit.Title"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="שאילתות Room" />
+        <TextView style="@style/Hisconit.Body"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp" android:text="סעיף 6 · יחסים מורכבים, JOIN ו-GROUP BY" />
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp" app:cardCornerRadius="16dp" app:cardElevation="0dp"
+            app:cardBackgroundColor="@color/surface">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="0dp" android:text="GROUP BY: (הוצאות לפי קטגוריה (החודש" android:textSize="16sp"
+                    android:textColor="@color/text_primary" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:text="SELECT category, SUM(amount) FROM outcomes WHERE uid=? AND date BETWEEN ? AND ? GROUP BY category" android:textSize="11sp"
+                    android:textColor="@color/text_secondary" android:fontFamily="monospace" android:layoutDirection="ltr" android:textDirection="ltr" />
+                <TextView android:id="@+id/tvGroupResult" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp" android:text="" android:textSize="15sp"
+                    android:textColor="@color/text_primary" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp" app:cardCornerRadius="16dp" app:cardElevation="0dp"
+            app:cardBackgroundColor="@color/surface">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="0dp" android:text="JOIN: חיסכון מצטבר ליעד" android:textSize="16sp"
+                    android:textColor="@color/text_primary" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:text="SELECT SUM(s.netSavings) FROM month_summaries s INNERJOIN goals g ON s.uid = g.uid WHERE s.addToGoal = 1 AND s.month &gt;= substr(g.createdDate,1,7)" android:textSize="11sp"
+                    android:textColor="@color/text_secondary" android:fontFamily="monospace" android:layoutDirection="ltr" android:textDirection="ltr" />
+                <TextView android:id="@+id/tvJoinResult" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp" android:text="" android:textSize="15sp"
+                    android:textColor="@color/text_primary" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRun" style="@style/Hisconit.Button"
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:layout_marginTop="12dp" android:text="הרץ שוב" />
+
+    </LinearLayout>
+</ScrollView>

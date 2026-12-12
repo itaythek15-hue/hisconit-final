@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:layoutDirection="rtl" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBack" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="← חזרה" />
+        <TextView style="@style/Hisconit.Title"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="יצירת חשבון" />
+        <TextView style="@style/Hisconit.Body"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp" android:text="כמה פרטים קטנים ואנחנו מתחילים" />
+        <com.google.android.material.textfield.TextInputLayout style="@style/Hisconit.Field">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etFullName"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="שם מלא" android:inputType="textPersonName" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout style="@style/Hisconit.Field">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etEmail"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="אימייל" android:inputType="textEmailAddress" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout style="@style/Hisconit.Field" app:endIconMode="password_toggle">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etPassword"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="סיסמה (לפחות 6 תווים)" android:inputType="textPassword" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout style="@style/Hisconit.Field" app:endIconMode="password_toggle">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etConfirmPassword"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="אישור סיסמה" android:inputType="textPassword" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <CheckBox android:id="@+id/cbTerms" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" android:text="אני מאשר את תנאי השימוש" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRegister" style="@style/Hisconit.Button"
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:enabled="false" android:layout_marginTop="0dp" android:text="הרשמה" />
+
+    </LinearLayout>
+</ScrollView>

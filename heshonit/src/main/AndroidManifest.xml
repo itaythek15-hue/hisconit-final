@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:name=".HisconitApp"
+        android:allowBackup="true"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
+        android:theme="@style/Theme.Heshonit">
+
+        <activity android:name=".SplashActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".RegisterActivity" android:exported="false" />
+        <activity android:name=".LoginActivity" android:exported="false" />
+        <activity android:name=".HomeActivity" android:exported="false" />
+        <activity android:name=".TransactionActivity" android:exported="false" />
+        <activity android:name=".SummaryActivity" android:exported="false" />
+        <activity android:name=".MonthsActivity" android:exported="false" />
+        <activity android:name=".ChatActivity" android:exported="false" />
+        <activity android:name=".GoalActivity" android:exported="false" />
+        <activity android:name=".RequirementsActivity" android:exported="false" />
+        <activity android:name=".RoomQueryActivity" android:exported="false" />
+        <activity android:name=".WorkActivity" android:exported="false" />
+        <activity android:name=".AgentActivity" android:exported="false" />
+        <activity android:name=".SyncActivity" android:exported="false" />
+        <activity android:name=".ReminderActivity" android:exported="false" />
+        <activity android:name=".ServerActivity" android:exported="false" />
+        <activity android:name=".BudgetActivity" android:exported="false" />
+        <activity android:name=".CalendarFilterActivity" android:exported="false" />
+        <activity android:name=".CountdownActivity" android:exported="false" />
+
+        <receiver android:name=".util.AlarmReceiver" android:exported="false" />
+    </application>
+</manifest>

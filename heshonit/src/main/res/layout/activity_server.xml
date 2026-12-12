@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:layoutDirection="rtl" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBack" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="← חזרה" />
+        <TextView style="@style/Hisconit.Title"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="חיבור לשרת" />
+        <TextView style="@style/Hisconit.Body"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp" android:text="סעיף 9 · API בצד שרת" />
+        <com.google.android.material.textfield.TextInputLayout style="@style/Hisconit.Field">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etServerUrl"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="כתובת השרת" android:inputType="textUri" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp" app:cardCornerRadius="16dp" app:cardElevation="0dp"
+            app:cardBackgroundColor="@color/surface">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="0dp" android:text="מצב החיבור" android:textSize="16sp"
+                    android:textColor="@color/text_primary" android:textStyle="bold" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:text="סטטוס" android:textColor="@color/text_secondary" />
+                    <TextView android:id="@+id/tvStatus" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="לא נבדק" android:textColor="@color/text_secondary" android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:text="זמן תגובה" android:textColor="@color/text_secondary" />
+                    <TextView android:id="@+id/tvLatency" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="—" android:textColor="@color/text_primary" android:textStyle="bold" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp" app:cardCornerRadius="16dp" app:cardElevation="0dp"
+            app:cardBackgroundColor="@color/surface">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="0dp" android:text="תשובת השרת" android:textSize="16sp"
+                    android:textColor="@color/text_primary" android:textStyle="bold" />
+                <TextView android:id="@+id/tvResponse" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" android:text="" android:textSize="13sp"
+                    android:textColor="@color/text_secondary" android:fontFamily="monospace" android:layoutDirection="ltr" android:textDirection="ltr" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCheck" style="@style/Hisconit.Button"
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:layout_marginTop="12dp" android:text="בדוק חיבור" />
+
+    </LinearLayout>
+</ScrollView>

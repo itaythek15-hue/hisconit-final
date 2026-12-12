@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // כל משתמש רואה וכותב רק את הנתונים של עצמו (מבנה סעיף 3.5)
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    match /users/{uid}/{document=**}      { allow read, write: if owner(uid); }
+    match /Income/{uid}/{document=**}     { allow read, write: if owner(uid); }
+    match /Outcome/{uid}/{document=**}    { allow read, write: if owner(uid); }
+    match /Goal/{uid}/{document=**}       { allow read, write: if owner(uid); }
+    match /Diagnostic/{uid}/{document=**} { allow read, write: if owner(uid); }
+  }
+}

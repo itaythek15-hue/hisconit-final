@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "Hisconit",
+    "description": "Run the server with AUTH_DISABLED=1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "health",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/health",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "advice",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/advice",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"איפה כדאי לי לקצץ?\",\n  \"context\": {\n    \"income\": 4500,\n    \"expenses\": 1980,\n    \"categories\": [\n      {\n        \"category\": \"בילויים\",\n        \"total\": 600\n      }\n    ],\n    \"goalName\": \"אוזניות\",\n    \"goalTarget\": 400,\n    \"goalSaved\": 200\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "advice - missing fields",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/advice",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

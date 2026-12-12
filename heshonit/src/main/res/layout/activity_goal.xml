@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:layoutDirection="rtl" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBack" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="← בית" />
+        <TextView style="@style/Hisconit.Title"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="הגדרת יעד" />
+        <TextView style="@style/Hisconit.Body"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp" android:text="למה אתה חוסך?" />
+        <com.google.android.material.textfield.TextInputLayout style="@style/Hisconit.Field">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etGoalName"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="שם היעד (למשל: אוזניות)" android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout style="@style/Hisconit.Field">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etGoalAmount"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="סכום היעד (₪)" android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout style="@style/Hisconit.Field">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etSaved"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="כמה כבר נחסך (₪)" android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout style="@style/Hisconit.Field">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etTargetDate"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="תאריך יעד (אופציונלי, yyyy-MM-dd)" android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:id="@+id/tvProgressLabel" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="התקדמות: 0%" android:textColor="@color/text_primary" android:textStyle="bold" />
+        <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progressGoal"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp" app:trackCornerRadius="8dp" app:trackThickness="12dp" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSave" style="@style/Hisconit.Button"
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:layout_marginTop="0dp" android:text="שמירה" />
+
+    </LinearLayout>
+</ScrollView>
